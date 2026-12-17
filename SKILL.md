@@ -17,6 +17,7 @@ Produces high-retention `1920×1080 @ 30 fps` YouTube explainers modeled on **Th
 
 Read these bundled references as needed during production:
 - **Visual & Storytelling Specs:** `references/design-bible.md`
+- **Cinematic Camera Transitions, Map Zoom & Micro-Animations:** `references/cinematic-motion.md` + `templates/camera-rig.js` + `templates/geo-map-kit.js` + `scripts/make_map.py`
 - **Option 1 (Default) SVG Character Rig & Prop Kit:** `references/svg-rig-library.md` + `templates/svg-rig-kit.js`
 - **Option 2 (Google Flow Hybrid) Prompts & Cutout Pipeline:** `references/flow-prompts.md` + `scripts/extract_cutout.py`
 - **Remotion Data-Viz Starter:** `templates/remotion-chart/PowerChart.tsx`
@@ -113,9 +114,13 @@ For the **15–20% high-retention hero beats** (hook reveal, complex system mech
 - **Offline-First Assets:** Always copy local `gsap.min.js` and `three.module.min.js` into `assets/js/` and use system/local fonts (never `cdn.jsdelivr.net` or `fonts.googleapis.com`, which time out in headless renders).
 - **Register Timeline:** Always bind `window.__timelines["main"] = tl;` on `<div id="root" data-composition-id="main" data-width="1920" data-height="1080" data-fps="30" data-duration="...">`.
 - **On-1s Continuous Motion:** Keep `held_pct < 3%` in Infographics scenes (subtle `3–5%` camera push/pan on every shot `>2.5 s`).
-- **Signature 12-Frame (`0.40 s`) Rotational Whip-Zoom Transition:**
-  - Outgoing scene: `rotation: -13`, `scale: 1.46`, `filter: blur(18px)` over `0.22 s` (`power3.in`) + opacity fade at peak.
-  - Incoming scene: start at `rotation: +11`, `scale: 1.38`, `filter: blur(16px)` and settle to `0 / 1.0 / blur(0px)` over `0.34 s` (`power4.out`).
+- **Three-Tier Scene-Change System (`references/cinematic-motion.md` + `templates/camera-rig.js`):**
+  1. **Continuous Canvas Glide (`0.8–1.4 s`):** Within-act transitions across related cards, timelines, or map cities—pull back (`0.35×`), glide along a drawing `drawConnector` or `drawRouteArc` with `±1°` subtle roll, track a soft spotlight on the active hero, and land `0.3 s` *after* the next hero pops in.
+  2. **12-Frame (`0.40 s`) Rotational Whip-Zoom (`whipTransition`):** Between distinct scene archetypes (Office → Data Chart)—`-13° / 1.46× / blur(18px)` out (`power3.in`), `+11° / 1.38× / blur(16px) → crisp` in (`power4.out`) + whoosh SFX.
+  3. **Razor 1-Frame Hard Cut:** Entering a Kurzgesagt Three.js hero shot + sub-bass impact hit.
+- **Projected Vector Maps & Deep Map Zoom (`scripts/make_map.py` + `templates/geo-map-kit.js`):**
+  - For geopolitics, supply-chain, or travel beats, project Natural Earth / TopoJSON boundaries (`albers`/`equirect`/`mercator`) into pure lineless SVG (`editorial` or `kurzgesagt` theme) with `zoomToPlace` (`1× → 5×` razor-sharp), `highlightRegion` (active `#e52521` → visited `#f5a623`), `drawRouteArc`, and collision-free `dropMapPin`.
+- **Word-Exact Editorial Micro-Animations (`templates/camera-rig.js`):** Land `highlightSwipe`, `verdictStamp` (with auto 4-frame micro-shake), `rollingCounter`, and map fills on exact spoken word timestamps from Whisper.
 - **Editorial Overlays (No Burned-In Shorts Captions on 16:9):** Top-left context pills, bottom-center `FACT SOURCE:` bar, quote speech bubbles, giant red/white kinetic slams, persistent bottom-left watermark.
 
 ---
