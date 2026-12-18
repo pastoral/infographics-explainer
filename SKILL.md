@@ -31,7 +31,11 @@ Read these bundled references as needed during production:
 2. **HARD BAN #2 — No Primitive 3D Boxes for Rooms/People:** NEVER build houses, offices, desks, or characters out of primitive Three.js `BoxGeometry`/`CylinderGeometry` blocks. Use **full-bleed 16:9 lineless flat-vector illustrations** (`0 px` black outlines, 2-tone cel shading) for all story scenes and Kurzgesagt hero scenes!
 3. **Frame-Locked Pose-Swaps for Real Character Acting:** Generate 2–3 matching 16:9 stills of the same room using `--ref <sceneA.jpg>` in Google Flow (`run_batch.py`, `munir-hoque` → automatic failover) so characters react, lift cloches, lean back shocked, or gesture seamlessly on the exact spoken word.
 4. **Dynamic 2D Camera Grammar + Pure-Code Kinetic Overlays:** Animate every illustrated scene in HyperFrames with smooth pull-backs, tight 2-shot punch-ins, ECU reaction zooms, panoramic horizontal pans, vertical scroll transitions, and 12-frame rotational whip-zooms—layered with live animated SVG overlays (falling sweat drops, floating currency `-¥`/`-$`, scrolling wall calendars, anthropomorphic sphere mascots, rolling tumbleweeds, wind ribbons).
-5. **Mandatory Visual Approval Gates:** Show the user the **Scene Contact Sheet** before animating, and run `scripts/look_check.py` on Chapter 1 before rendering Chapters 2–9.
+5. **Burned-In Captions + Editorial Capsule Text (ON by Default):**
+   - Generate word-timed lower-third captions (`3–4` words per cue via `scripts/make_captions_html.py` from Whisper `vo_words.json`) rendered in bold white geometric sans with crisp dark stroke/shadow + optional keyword highlight capsule, positioned cleanly above the bottom `FACT SOURCE:` bar (`bottom: 106px`).
+   - Always retain the signature editorial capsule system: top-left `📅 Date` / `📍 Location` / `👤 Person` rounded pills, bottom-center `FACT SOURCE:` bar, bold 2–4 word kinetic slams (`NOT AT 65`), 1-sentence speech bubbles, and word-exact `highlightSwipe` / `verdictStamp` / `rollingCounter`.
+6. **Remotion Graphs & Charts Wherever Applicable:** Whenever the script cites data, trends, ratios, comparisons, or financial/economic numbers, render a dedicated **Remotion React/SVG animated chart** (`templates/remotion-chart/`) and mount it cleanly in HyperFrames as `<video class="clip">` (and use `geo-map-kit.js` for geography/map beats).
+7. **Mandatory Visual Approval Gates:** Show the user the **Scene Contact Sheet** before animating, and run `scripts/look_check.py` on Chapter 1 before rendering Chapters 2–9.
 
 ---
 
@@ -130,7 +134,7 @@ For the **15–20% high-retention hero beats** (hook reveal, complex system mech
 - **Projected Vector Maps & Deep Map Zoom (`scripts/make_map.py` + `templates/geo-map-kit.js`):**
   - For geopolitics, supply-chain, or travel beats, project Natural Earth / TopoJSON boundaries (`albers`/`equirect`/`mercator`) into pure lineless SVG (`editorial` or `kurzgesagt` theme) with `zoomToPlace` (`1× → 5×` razor-sharp), `highlightRegion` (active `#e52521` → visited `#f5a623`), `drawRouteArc`, and collision-free `dropMapPin`.
 - **Word-Exact Editorial Micro-Animations (`templates/camera-rig.js`):** Land `highlightSwipe`, `verdictStamp` (with auto 4-frame micro-shake), `rollingCounter`, and map fills on exact spoken word timestamps from Whisper.
-- **Editorial Overlays (No Burned-In Shorts Captions on 16:9):** Top-left context pills, bottom-center `FACT SOURCE:` bar, quote speech bubbles, giant red/white kinetic slams, persistent bottom-left watermark.
+- **Burned-In Captions & Editorial Overlays:** Word-timed lower-third captions (`scripts/make_captions_html.py`, `bottom: 106px`, bold white sans + dark stroke/shadow + keyword capsule highlight), top-left context pills, bottom-center `FACT SOURCE:` bar, quote speech bubbles, giant red/white kinetic slams, persistent bottom-left watermark.
 
 ---
 

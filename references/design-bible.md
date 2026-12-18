@@ -28,12 +28,14 @@ Distilled from `224,199` frames (`2h 04m`) across 7 *The Infographics Show* vide
   - Deep Void: `#07060d`, `#0a0d1c`, `#131b36`
   - Neon Cyan: `#1ee3ff` · Magenta: `#ff2a85` · Violet: `#7b2fff` · Amber: `#ff9d00`
 
-## 3. Editorial Overlay Anatomy (No Burned-In Shorts Captions on 16:9)
-1. **Top-Left Context Pills:** White rounded card (`border-radius: 12px`, `border: 1.5px solid #e2e8ee`, soft shadow) + colored square icon (`#f5a623` calendar, `#e52521` location pin, `#4689b3` person) + bold `#21243c` sans text.
-2. **Bottom-Center Authority Citation:** Split pill — `#1a1d26` left (`FACT SOURCE:`) + `#ffffff` right (`iea.org` / domain).
-3. **Hook Kinetic Word Slam (0–10 s):** Giant `100–120 px` uppercase `900` weight geometric sans inside `#e52521` red bar (`NOT FREE`, `IS DEAD`) with `back.out(1.5)` scale-in + `4`-frame micro camera shake.
-4. **Quote Speech Bubble:** White rounded card (`border-radius: 20px`, `2px solid #d5dfe8`), bold dark text with key phrase highlighted in `#e52521`.
-5. **Bottom-Left Watermark:** Compact translucent dark pill (`rgba(22,20,47,0.72)`) + `#29a5dc` icon square.
+## 3. Burned-In Captions & Editorial Capsule Anatomy
+1. **Burned-In Lower-Third Captions (ON by Default):** `3–4` words per cue from Whisper `vo_words.json` (`scripts/make_captions_html.py`), `44–50 px` bold `900` weight geometric sans, `#ffffff` fill with crisp dark `#141824` stroke/shadow (and optional `#ffe047` / `#e52521` highlight capsule on key words), positioned cleanly at `bottom: 106px` above the `FACT SOURCE:` bar.
+2. **Top-Left Context Capsule Pills:** White rounded card (`border-radius: 12px`, `border: 1.5px solid #e2e8ee`, soft shadow) + colored square icon (`#f5a623` calendar, `#e52521` location pin, `#4689b3` person) + bold `#21243c` sans text.
+3. **Bottom-Center Authority Citation Capsule:** Split pill — `#1a1d26` left (`FACT SOURCE:`) + `#ffffff` right (`iea.org` / `ssa.gov`).
+4. **Hook Kinetic Word Slam (0–10 s):** Giant `100–164 px` uppercase `900` weight geometric sans inside `#e52521` red bar (`NOT AT 65`, `IS DEAD`) with `back.out(1.5)` scale-in + `4`-frame micro camera shake.
+5. **Quote Speech Bubble:** White rounded card (`border-radius: 20px`, `2px solid #d5dfe8`), bold dark text with key phrase highlighted in `#e52521`.
+6. **Remotion Data Charts & Graphs:** Used wherever data, trends, ratios, or financial comparisons appear—rendered via `templates/remotion-chart/` and mounted cleanly as `<video class="clip">` inside HyperFrames.
+7. **Bottom-Left Watermark:** Compact translucent dark pill (`rgba(22,20,47,0.72)`) + `#29a5dc` icon square.
 
 ## 4. 8–15 Minute Storytelling & Retention Blueprint
 - **0:00–0:35 Hook (3-Beat Myth-Shatter):** Threat Slam (`0–4 s`) → Conventional Wisdom (`4–14 s`) → Twist/Escalation (`14–35 s`).
