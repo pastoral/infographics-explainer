@@ -141,17 +141,20 @@ export function wireCharacterTimeline(tl, id, cfg = {}) {
     tl.to(`#${id}-arm-l`, { rotation: -8, duration: 1.1, repeat: Math.max(1, Math.floor(dur / 1.1)), yoyo: true, ease: 'sine.inOut' }, start);
   }
 
-  // Natural eye blinks every ~2.7s
+  // Natural eye blinks every ~2.7s (svgOrigin prevents SVG coordinate shift!)
   for (let bt = start + 1.3; bt < start + dur - 0.3; bt += 2.7) {
-    tl.to(`#${id}-eyes`, { scaleY: 0.08, duration: 0.06, ease: 'power1.in' }, bt);
-    tl.to(`#${id}-eyes`, { scaleY: 1, duration: 0.08, ease: 'power1.out' }, bt + 0.07);
+    tl.to(`#${id}-eyes`, { scaleY: 0.08, svgOrigin: '262 128', duration: 0.06, ease: 'power1.in' }, bt);
+    tl.to(`#${id}-eyes`, { scaleY: 1, svgOrigin: '262 128', duration: 0.08, ease: 'power1.out' }, bt + 0.07);
   }
 
-  // Automated talking lip-flap windows: [[t0, t1], ...]
+  // Automated talking lip-flap windows via SVG ry attribute (locked at exact mouth cy=166, zero drift!)
   (cfg.talkWindows || []).forEach(([t0, t1]) => {
-    const cycles = Math.max(1, Math.floor((t1 - t0) / 0.22));
-    tl.to(`#${id}-m-talk`, { opacity: 1, scaleY: 1.35, transformOrigin: '262px 166px', duration: 0.11, repeat: cycles * 2 - 1, yoyo: true, ease: 'none' }, t0);
-    tl.set(`#${id}-m-talk`, { opacity: 0 }, t1);
+    const cycles = Math.max(1, Math.floor((t1 - t0) / 0.24));
+    tl.set(`#${id}-m-happy`, { opacity: 0 }, t0);
+    tl.set(`#${id}-m-talk`, { opacity: 1, attr: { ry: 2 } }, t0);
+    tl.to(`#${id}-m-talk`, { attr: { ry: 9 }, duration: 0.12, repeat: cycles * 2 - 1, yoyo: true, ease: 'none' }, t0);
+    tl.set(`#${id}-m-talk`, { opacity: 0, attr: { ry: 2 } }, t1);
+    tl.set(`#${id}-m-happy`, { opacity: 1 }, t1);
   });
 
   // Expression keyframes: [{ at, state }, ...]

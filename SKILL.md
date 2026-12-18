@@ -11,18 +11,27 @@ description: >-
   a Kurzgesagt-upgraded explainer, or a long-form 16:9 animated explainer.
 ---
 
-# Infographics Explainer Production Skill (Dual-Stack)
+# Infographics Explainer Production Skill — V2 (Semi-3D Staged World + Dual-Stack)
 
-Produces high-retention `1920×1080 @ 30 fps` YouTube explainers modeled on **The Infographics Show** core visual/storytelling system (80–85% of runtime) elevated by a **Kurzgesagt Hero-Upgrade Layer** (15–20% of runtime for hooks, mechanism diagrams, and climaxes).
+Produces high-retention `1920×1080 @ 30 fps` YouTube explainers modeled on **The Infographics Show** core visual/storytelling system (80–85% of runtime) elevated by a **Kurzgesagt Hero-Upgrade Layer** (15–20% of runtime), powered by a **`cartoon-3d-short`-inspired Three.js Semi-3D Staged World Engine (`templates/semi3d-world-kit.js`)** so every 3–5 seconds is a real staged architectural scene — **NEVER a PowerPoint slideshow of HTML text cards**.
 
 Read these bundled references as needed during production:
 - **Visual & Storytelling Specs:** `references/design-bible.md`
+- **Semi-3D World Engine (7 Architectural Sets + 2D Cast Cards):** `templates/semi3d-world-kit.js` + `scripts/look_check.py`
 - **Cinematic Camera Transitions, Map Zoom & Micro-Animations:** `references/cinematic-motion.md` + `templates/camera-rig.js` + `templates/geo-map-kit.js` + `scripts/make_map.py`
 - **Option 1 (Default) SVG Character Rig & Prop Kit:** `references/svg-rig-library.md` + `templates/svg-rig-kit.js`
 - **Option 2 (Google Flow Hybrid) Prompts & Cutout Pipeline:** `references/flow-prompts.md` + `scripts/extract_cutout.py`
 - **Remotion Data-Viz Starter:** `templates/remotion-chart/PowerChart.tsx`
 - **Three.js Kurzgesagt Hero Starter:** `templates/kurzgesagt-hero.js`
 - **Disk-Safe Chapter Render & FFmpeg Master:** `templates/chapter-stitch.ps1`
+
+---
+
+## Mandatory V2 Quality Rules (Hard Bans)
+1. **HARD BAN on HTML Text-Paragraph Cards:** NEVER render white CSS boxes filled with paragraphs or bulleted lists on a grey dotted background. Every beat MUST be staged inside a **real semi-3D Three.js environment** (`office_home`, `suburban_street`, `bank_vault`, `press_podium`, `hospital_room`, `capitol_hall`, `kurzgesagt_hero`) or a full-bleed projected vector map / 6–8 s Remotion chart insert.
+2. **High Shot Density (`12–18` shots per 60 s chapter, `ASL = 3.3–5.0 s`):** Cycle camera angles every 3–5 seconds (wide establishing, 3/4 medium, low-angle drama, close-up prop reaction, over-the-shoulder, pull-back reveal). Never hold one static framing for 20+ seconds.
+3. **HyperFrames Owns Thin Overlays ONLY:** Top-left `Date/Location` pills, bottom-center `FACT SOURCE:` pill, 2–4 word kinetic slams (`NOT AT 65`, `IS DEAD`), 1-sentence speech bubbles, and brief Remotion chart/map inserts.
+4. **Mandatory Chapter-1 Look-Check Gate:** Always render **Chapter 1 FIRST**, run `scripts/look_check.py`, and inspect all 8 frames with `read_file` (and get user approval) before rendering chapters 2–9.
 
 ---
 
